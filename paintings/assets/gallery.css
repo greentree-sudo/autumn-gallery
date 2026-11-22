@@ -477,7 +477,9 @@ body::before{
   .hero{padding-top:34px}
   .hero-kicker{font-size:10px;letter-spacing:.28em}
   .exh-title{font-size:clamp(23px,6.4vw,28px)}
+  .exh-en{font-size:9.5px;letter-spacing:.2em}
   .greeting{font-size:15.5px;line-height:2}
+  .greeting br{display:none}
   .artist-note p{font-size:15.4px;line-height:2}
   .note{font-size:15.4px;line-height:1.92}
   .plaque h2{font-size:19.5px}
