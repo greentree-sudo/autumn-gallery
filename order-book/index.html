@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 피클 단골 주문서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta property="og:title" content="내 피클 단골 주문서">
+<meta property="og:description" content="자주 쓰는 피클 주문서를 상황별로 모아 두고 톡 눌러 복사하는 단골 주문서">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://greentree-sudo.github.io/autumn-gallery/order-book/">
+<style>
+  :root {
+    --cobalt: #304DC4;
+    --cobalt-dark: #233A99;
+    --butter: #FBE18F;
+    --butter-deep: #F3CE5D;
+    --cream: #FFFDF7;
+    --ink: #1E1919;
+    --body: #2C2626;
+    --quiet: #564D4D;
+    --faint: #847A7A;
+    --coral: #E04A3F;
+    --coral-soft: #FDEAE8;
+
+    --ground: #FBE18F;
+    --card: #FFFDF7;
+    --fill: #F5F0E1;
+    --border-w: 3px;
+    --shadow-pop: 5px 5px 0 #1E1919;
+    --shadow-pop-sm: 3px 3px 0 #1E1919;
+    --radius-card: 20px;
+    --radius-part: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cobalt: #304DC4;
+      --cobalt-dark: #233A99;
+      --butter: #FBE18F;
+      --butter-deep: #F3CE5D;
+      --cream: #FFFDF7;
+      --ink: #1E1919;
+      --body: #2C2626;
+      --quiet: #564D4D;
+      --faint: #847A7A;
+      --ground: #FBE18F;
+      --card: #FFFDF7;
+      --fill: #F5F0E1;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+  }
+
+  button, input, textarea, a {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .glyph {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(172px + env(safe-area-inset-bottom));
+  }
+
+  /* Split Poster Hero Banner: Left Cream / Right Cobalt Blue */
+  .poster-banner {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: var(--cream);
+  }
+  .poster-left {
+    background: var(--cream);
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    border-right: var(--border-w) solid var(--ink);
+    min-width: 0;
+  }
+  .poster-en {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--cobalt);
+    margin: 0;
+  }
+  .poster-left h1 {
+    margin: 4px 0 0;
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 900;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .poster-left .sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .poster-right {
+    background: var(--cobalt);
+    color: var(--cream);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .poster-art {
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+  }
+  .poster-stats {
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--butter);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .manage-btn {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+  }
+  .manage-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .manage-btn .glyph {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Quick Add Card */
+  .add-card {
+    background: var(--card);
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .add-card-label {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cobalt);
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .add-input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .add-textarea {
+    appearance: none;
+    width: 100%;
+    min-height: 62px;
+    border: 2.5px solid var(--ink);
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--ink);
+    padding: 13px 15px;
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    resize: vertical;
+    outline: none;
+  }
+  .add-textarea::placeholder {
+    color: var(--faint);
+  }
+  .add-textarea:focus {
+    background: var(--cream);
+    box-shadow: 3px 3px 0 var(--cobalt);
+  }
+
+  .chip-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 6px 0;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    appearance: none;
+    border: 2px solid var(--ink);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 110ms ease-out, background 120ms ease-out, color 120ms ease-out, box-shadow 110ms ease-out;
+  }
+  .cat-chip:active { transform: scale(.96); }
+  .cat-chip[aria-pressed="true"] {
+    background: var(--cobalt);
+    color: var(--cream);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .add-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .auto-hint {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--quiet);
+    min-height: 20px;
+  }
+  .auto-hint strong {
+    color: var(--cobalt);
+    font-weight: 800;
+  }
+  .save-btn {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    background: var(--cobalt);
+    color: var(--cream);
+    box-shadow: var(--shadow-pop-sm);
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, opacity 120ms ease-out;
+  }
+  .save-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .save-btn:disabled {
+    opacity: .38;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  /* Filter tabs */
+  .filter-bar {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 4px 4px 16px 0;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-pill {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 110ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .filter-pill:active {
+    transform: translate(1px, 1px);
+  }
+  .filter-pill .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+  }
+  .filter-pill .count {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: .72;
+  }
+  .filter-pill[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--butter);
+  }
+  .filter-pill[aria-pressed="true"] .dot {
+    border-color: var(--cream);
+  }
+
+  /* Sections & cards */
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .cat-section {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+  }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+  .cat-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .cat-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+  .cat-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .cat-count {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .order-card {
+    position: relative;
+    background: var(--cream);
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+    padding: 20px 52px 20px 20px;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, background 130ms ease-out, color 130ms ease-out;
+  }
+  .order-card:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .order-card.selected {
+    background: var(--cobalt);
+    color: var(--cream);
+  }
+
+  .card-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--body);
+    white-space: pre-wrap;
+  }
+  .order-card.selected .card-text {
+    color: var(--cream);
+    font-weight: 700;
+  }
+  .selected-badge {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--butter);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    width: fit-content;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .order-card.selected .selected-badge {
+    display: inline-flex;
+  }
+  .selected-badge .glyph {
+    width: 14px;
+    height: 14px;
+  }
+
+  .del-btn {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out, transform 110ms ease-out;
+  }
+  .order-card.selected .del-btn {
+    color: rgb(255 253 247 / .78);
+  }
+  .del-btn:hover, .del-btn:focus-visible {
+    background: var(--coral-soft);
+    color: var(--coral);
+    border-color: var(--ink);
+    outline: none;
+  }
+  .del-btn:active {
+    transform: scale(.92);
+  }
+  .del-btn .glyph {
+    width: 16px;
+    height: 16px;
+  }
+
+  .empty-state {
+    background: var(--cream);
+    border: var(--border-w) dashed var(--ink);
+    border-radius: var(--radius-card);
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    bottom: calc(122px + env(safe-area-inset-bottom));
+    background: var(--ink);
+    color: var(--cream);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--cobalt);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 60;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .toast-undo {
+    appearance: none;
+    border: 0;
+    background: var(--butter);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  /* Floating bottom bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--cream);
+    border-top: var(--border-w) solid var(--ink);
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .picked-preview {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+  }
+  .picked-preview strong {
+    color: var(--cobalt);
+    font-weight: 900;
+  }
+  .send-btn {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 16px;
+    cursor: pointer;
+    border: var(--border-w) solid var(--ink);
+    border-radius: 18px;
+    box-shadow: var(--shadow-pop);
+    background: var(--cobalt);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 18.5px;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, background 120ms ease-out;
+  }
+  .send-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .send-btn.is-empty {
+    background: var(--fill);
+    color: var(--quiet);
+    box-shadow: none;
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .nudge {
+    animation: nudge 240ms ease-out;
+  }
+
+  /* Category Manager Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(30 25 25 / .52);
+    z-index: 80;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open {
+    display: flex;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    background: var(--cream);
+    border: var(--border-w) solid var(--ink);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    box-shadow: 0 -6px 0 var(--cobalt);
+  }
+  @media (min-width: 640px) {
+    .sheet-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .sheet {
+      border-bottom: var(--border-w) solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .icon-btn {
+    appearance: none;
+    border: 2px solid var(--ink);
+    background: var(--butter);
+    color: var(--ink);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 110ms ease-out, opacity 120ms ease-out;
+  }
+  .icon-btn:active { transform: scale(.93); }
+  .icon-btn:disabled { opacity: .3; cursor: default; }
+  .icon-btn.danger { background: var(--coral-soft); color: var(--coral); }
+
+  .new-cat-row {
+    display: flex;
+    gap: 8px;
+  }
+  .new-cat-input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    border: 2.5px solid var(--ink);
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--ink);
+    padding: 0 15px;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+  }
+  .new-cat-input:focus {
+    background: var(--cream);
+    box-shadow: 3px 3px 0 var(--cobalt);
+  }
+  .new-cat-add {
+    appearance: none;
+    border: 2.5px solid var(--ink);
+    background: var(--cobalt);
+    color: var(--cream);
+    box-shadow: 3px 3px 0 var(--ink);
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: var(--radius-part);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .new-cat-add:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fill);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-part);
+    padding: 8px 10px 8px 14px;
+    min-height: 56px;
+  }
+  .cat-row-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cat-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .cat-row-actions .icon-btn {
+    background: var(--cream);
+    width: 40px;
+    height: 40px;
+  }
+  .sheet-note {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+  <symbol id="glyph-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="M12 5v14"/>
+  </symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="glyph-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+  </symbol>
+  <symbol id="glyph-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 15-6-6-6 6"/>
+  </symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6-6-6"/>
+  </symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>
+  </symbol>
+</defs></svg>
+<div class="wrap">
+  <header class="poster-banner">
+    <div class="poster-left">
+      <div>
+        <p class="poster-en">Pickle<br>Order Book</p>
+        <h1>내 피클 단골 주문서</h1>
+      </div>
+      <p class="sub">톡 눌러 고르고<br>복사해서 피클에게 붙여넣기</p>
+    </div>
+    <div class="poster-right">
+      <svg class="poster-art" viewBox="0 0 100 100" aria-hidden="true">
+        <g transform="translate(50 50)">
+          <circle cx="0" cy="-24" r="14" fill="#FBE18F" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="23" cy="-7" r="14" fill="#FFFDF7" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="14" cy="20" r="14" fill="#FBE18F" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="-14" cy="20" r="14" fill="#FFFDF7" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="-23" cy="-7" r="14" fill="#FBE18F" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="0" cy="0" r="15" fill="#304DC4" stroke="#1E1919" stroke-width="3"/>
+          <circle cx="-5" cy="-2" r="2.3" fill="#FFFDF7"/>
+          <circle cx="5" cy="-2" r="2.3" fill="#FFFDF7"/>
+          <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#FBE18F" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="poster-stats" id="heroStats">12 · 4</div>
+      <button type="button" class="manage-btn" id="openManageBtn" aria-label="분류 관리">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+        <span>분류 관리</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="add-card" aria-label="새 주문서 추가">
+    <p class="add-card-label">Quick Add</p>
+    <div class="add-input-row">
+      <textarea
+        id="newOrderInput"
+        class="add-textarea"
+        rows="2"
+        placeholder="자주 시키는 문구 한 줄을 적어 보세요"
+        enterkeyhint="done"
+      ></textarea>
+      <div class="chip-scroll" id="addCatChips" role="group" aria-label="저장할 분류 선택"></div>
+      <div class="add-footer">
+        <div class="auto-hint" id="autoHint">비워 두면 내용에 맞게 자동 분류돼요</div>
+        <button type="button" class="save-btn" id="saveOrderBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          <span>저장</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="filter-bar" id="filterBar" aria-label="상황별 분류 보기"></nav>
+
+  <main class="sections" id="sections"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText">삭제했어요</span>
+  <button type="button" class="toast-undo" id="toastUndoBtn">되돌리기</button>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="picked-preview" id="pickedPreview">위 카드를 눌러 고르면 바로 복사할 수 있어요</div>
+    <button type="button" id="sendBtn" class="send-btn is-empty">
+      <span>선택한 문구 복사하기</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+    </button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="manageSheet" role="dialog" aria-modal="true" aria-labelledby="manageTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="manageTitle">분류 만들기 · 순서 바꾸기</h2>
+      <button type="button" class="icon-btn" id="closeManageBtn" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="new-cat-row">
+      <input
+        type="text"
+        id="newCatInput"
+        class="new-cat-input"
+        placeholder="새 분류 이름 (예: 글쓰기, 건강)"
+        maxlength="24"
+      >
+      <button type="button" class="new-cat-add" id="addCatBtn">추가</button>
+    </div>
+    <div class="cat-list" id="catList"></div>
+    <p class="sheet-note">위·아래 화살표로 순서를 바꾸면 화면의 탭과 섹션 순서가 바로 바뀌어요. 직접 만든 분류를 지우면 그 안의 카드는 첫 번째 분류로 안전하게 옮겨집니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SEED_CATS = [
+    { id: "tame", name: "길들이기·실수막기", builtin: true },
+    { id: "memory", name: "똑똑하게 기억시키기", builtin: true },
+    { id: "credit", name: "크레딧 아끼기", builtin: true },
+    { id: "daily", name: "자주 쓰는 일상 심부름", builtin: true }
+  ];
+
+  const SEED_ITEMS = [
+    { id: "seed_tame_1", catId: "tame", text: "추측으로 말하지 말고, 직접 확인한 사실과 아직 확인 못 한 것을 나눠서 말해 줘." },
+    { id: "seed_tame_2", catId: "tame", text: "작업 끝나면 말로만 됐다고 하지 말고, 실제 파일이나 결과 링크까지 같이 보여 줘." },
+    { id: "seed_tame_3", catId: "tame", text: "내가 시킨 것 말고 다른 걸 바꾸거나 지우기 전에 꼭 먼저 물어봐 줘." },
+
+    { id: "seed_mem_1", catId: "memory", text: "방금 내가 알려 준 기준, 앞으로도 잊지 않게 꼭 기억해 둬." },
+    { id: "seed_mem_2", catId: "memory", text: "앞으로 내 작가 이름을 쓸 때는 꼭 '그린트리 허광리'로 표기해 줘." },
+    { id: "seed_mem_3", catId: "memory", text: "지금 얘기하는 주제, 다음에도 바로 이어서 쓸 수 있게 따로 정리해 둬." },
+
+    { id: "seed_cred_1", catId: "credit", text: "그림 여러 장이나 영상처럼 많이 쓰는 일은 하기 전에 개수랑 예상 시간부터 짧게 알려 줘." },
+    { id: "seed_cred_2", catId: "credit", text: "긴 설명 빼고 핵심만 3줄로 짧게 정리해 줘." },
+    { id: "seed_cred_3", catId: "credit", text: "한 번에 크게 바꾸지 말고, 내가 고친 부분만 딱 고쳐서 다시 보여 줘." },
+
+    { id: "seed_daily_1", catId: "daily", text: "오늘 날씨랑 미세먼지 확인해서 걷기 좋을지 한 줄로 알려 줘." },
+    { id: "seed_daily_2", catId: "daily", text: "이 글 네이버 블로그 임시저장용 담백한 일기체로 다듬어 줘." },
+    { id: "seed_daily_3", catId: "daily", text: "이 내용 스레드랑 인스타용 짧은 글로 각각 나눠서 써 줘." }
+  ];
+
+  const AUTO_RULES = [
+    {
+      catId: "tame",
+      words: ["실수", "확인", "추측", "거짓", "솔직", "먼저 물어", "물어봐", "바꾸기 전", "지우기 전", "검수", "증거", "링크", "팩트", "사실", "원본", "주의", "금지", "하지 마", "말고", "틀리", "안 된", "진짜", "검증", "오류", "실제"]
+    },
+    {
+      catId: "memory",
+      words: ["기억", "잊지", "앞으로", "항상", "기본", "기준", "규칙", "이름", "호칭", "작가", "표기", "스타일", "화풍", "말투", "정리해 둬", "메모", "따로", "프로필", "취향", "선호", "습관", "루틴", "계속 기억"]
+    },
+    {
+      catId: "credit",
+      words: ["크레딧", "아끼", "사용량", "예상", "비용", "요금", "토큰", "한도", "짧게", "요약", "핵심", "3줄", "세 줄", "간단", "고친 부분", "부분만", "미리", "개수", "줄여", "압축", "최소", "한 번에", "크게 바꾸지"]
+    },
+    {
+      catId: "daily",
+      words: ["날씨", "미세먼지", "블로그", "스레드", "인스타", "카페", "유튜브", "메일", "이메일", "달력", "캘린더", "일정", "예약", "주문", "검색", "찾아", "비교", "가격", "번역", "영수증", "차계부", "식단", "대본", "낭독", "사진", "일기", "초안", "임시저장", "알림", "보내", "걷기"]
+    }
+  ];
+
+  // State helpers (read only on load; write only on user actions)
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function safeRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+  function parseJson(raw, fallback) {
+    if (!raw) return fallback;
+    try { return JSON.parse(raw); } catch (e) { return fallback; }
+  }
+
+  function loadCategories() {
+    const byId = new Map();
+    const deletedCustom = new Set();
+
+    // Check custom & overridden categories
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("cat_")) {
+        const id = k.slice(4);
+        const obj = parseJson(safeGet(k), null);
+        if (obj && obj.deleted) {
+          deletedCustom.add(id);
+        } else if (obj && obj.id && obj.name) {
+          byId.set(obj.id, obj);
+        }
+      }
+    }
+
+    // Add built-in seeds if not deleted or overridden
+    SEED_CATS.forEach(c => {
+      if (!byId.has(c.id) && !deletedCustom.has(c.id)) {
+        byId.set(c.id, { ...c });
+      }
+    });
+
+    const savedOrder = parseJson(safeGet("cat_order"), []);
+    const ordered = [];
+    const seen = new Set();
+
+    if (Array.isArray(savedOrder)) {
+      savedOrder.forEach(id => {
+        if (byId.has(id) && !seen.has(id)) {
+          ordered.push(byId.get(id));
+          seen.add(id);
+        }
+      });
+    }
+    byId.forEach(cat => {
+      if (!seen.has(cat.id)) {
+        ordered.push(cat);
+        seen.add(cat.id);
+      }
+    });
+    return ordered;
+  }
+
+  function loadItems(validCatIds, fallbackCatId) {
+    const byId = new Map();
+    const deletedIds = new Set();
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("item_")) {
+        const obj = parseJson(safeGet(k), null);
+        if (!obj || !obj.id) continue;
+        if (obj.deleted) {
+          deletedIds.add(obj.id);
+        } else if (obj.text) {
+          byId.set(obj.id, { ...obj });
+        }
+      }
+    }
+
+    SEED_ITEMS.forEach(s => {
+      if (!deletedIds.has(s.id) && !byId.has(s.id)) {
+        byId.set(s.id, { ...s, createdAt: 0 });
+      }
+    });
+
+    const list = [];
+    byId.forEach(item => {
+      if (!validCatIds.has(item.catId)) {
+        item.catId = fallbackCatId;
+      }
+      list.push(item);
+    });
+
+    // Newly added items first inside each category, then starter order
+    list.sort((a, b) => {
+      const ta = a.createdAt || 0;
+      const tb = b.createdAt || 0;
+      if (ta !== tb) return tb - ta;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    return list;
+  }
+
+  function cleanOrderText(raw) {
+    return String(raw || "")
+      .replace(/^[\s"'“”‘’•·\-\*]+/, "")
+      .replace(/[\s"'“”‘’]+$/, "")
+      .replace(/\s*\n+\s*/g, "\n")
+      .trim();
+  }
+
+  function autoClassify(text, cats) {
+    const t = cleanOrderText(text).toLowerCase();
+    if (!t || cats.length === 0) return cats[0] ? cats[0].id : "daily";
+
+    const validIds = new Set(cats.map(c => c.id));
+    let bestId = null;
+    let bestScore = 0;
+
+    // Also match user-created category names directly
+    cats.forEach(c => {
+      const parts = c.name.toLowerCase().split(/[·\/\s,]+/).filter(Boolean);
+      let s = 0;
+      parts.forEach(p => { if (p.length >= 2 && t.includes(p)) s += 3; });
+      if (s > bestScore) {
+        bestScore = s;
+        bestId = c.id;
+      }
+    });
+
+    AUTO_RULES.forEach(rule => {
+      if (!validIds.has(rule.catId)) return;
+      let score = 0;
+      rule.words.forEach(w => {
+        if (t.includes(w.toLowerCase())) score += w.length >= 3 ? 2 : 1;
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = rule.catId;
+      }
+    });
+
+    if (bestId && validIds.has(bestId)) return bestId;
+    if (validIds.has("daily")) return "daily";
+    return cats[0].id;
+  }
+
+  // Runtime state
+  let cats = loadCategories();
+  let items = loadItems(new Set(cats.map(c => c.id)), cats[0]?.id || "daily");
+  let activeFilter = sessionStorage.getItem("orderbook_filter") || "all";
+  let addCatChoice = "auto"; // "auto" or catId
+  let selectedId = safeGet("selected_order_id") || "";
+  let undoPayload = null;
+  let toastTimer = null;
+
+  // Verify selected item still exists
+  if (selectedId && !items.some(i => i.id === selectedId)) {
+    selectedId = "";
+  }
+
+  // DOM refs
+  const newOrderInput = document.getElementById("newOrderInput");
+  const addCatChips = document.getElementById("addCatChips");
+  const autoHint = document.getElementById("autoHint");
+  const saveOrderBtn = document.getElementById("saveOrderBtn");
+  const filterBar = document.getElementById("filterBar");
+  const heroStats = document.getElementById("heroStats");
+  const sectionsEl = document.getElementById("sections");
+
+  const CAT_COLORS = {
+    tame: "#E04A3F",
+    memory: "#304DC4",
+    credit: "#FBE18F",
+    daily: "#1E1919"
+  };
+  const EXTRA_COLORS = ["#304DC4", "#FBE18F", "#E04A3F", "#1E1919"];
+  function getCatColor(catId, idx) {
+    if (CAT_COLORS[catId]) return CAT_COLORS[catId];
+    return EXTRA_COLORS[(idx || 0) % EXTRA_COLORS.length];
+  }
+  const pickedPreview = document.getElementById("pickedPreview");
+  const sendBtn = document.getElementById("sendBtn");
+  const toastEl = document.getElementById("toast");
+  const toastText = document.getElementById("toastText");
+  const toastUndoBtn = document.getElementById("toastUndoBtn");
+  const manageSheet = document.getElementById("manageSheet");
+  const openManageBtn = document.getElementById("openManageBtn");
+  const closeManageBtn = document.getElementById("closeManageBtn");
+  const newCatInput = document.getElementById("newCatInput");
+  const addCatBtn = document.getElementById("addCatBtn");
+  const catList = document.getElementById("catList");
+
+  function getCatName(catId) {
+    const found = cats.find(c => c.id === catId);
+    return found ? found.name : (cats[0]?.name || "기타");
+  }
+
+  function showToast(msg, undoFn) {
+    toastText.textContent = msg;
+    if (undoFn) {
+      undoPayload = undoFn;
+      toastUndoBtn.style.display = "inline-flex";
+    } else {
+      undoPayload = null;
+      toastUndoBtn.style.display = "none";
+    }
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+      undoPayload = null;
+    }, 3600);
+  }
+
+  toastUndoBtn.addEventListener("click", () => {
+    if (undoPayload) {
+      const fn = undoPayload;
+      undoPayload = null;
+      toastEl.classList.remove("show");
+      fn();
+    }
+  });
+
+  function updateAutoHint() {
+    const text = cleanOrderText(newOrderInput.value);
+    if (addCatChoice !== "auto") {
+      autoHint.innerHTML = "";
+      const span = document.createElement("span");
+      span.textContent = "선택한 분류: ";
+      const strong = document.createElement("strong");
+      strong.textContent = getCatName(addCatChoice);
+      autoHint.append(span, strong);
+      return;
+    }
+    if (!text) {
+      autoHint.textContent = "비워 두면 내용에 맞게 자동 분류돼요";
+      return;
+    }
+    const guessedId = autoClassify(text, cats);
+    autoHint.innerHTML = "";
+    const span = document.createElement("span");
+    span.textContent = "자동 분류: ";
+    const strong = document.createElement("strong");
+    strong.textContent = getCatName(guessedId);
+    autoHint.append(span, strong);
+  }
+
+  function renderAddChips() {
+    addCatChips.innerHTML = "";
+    const autoBtn = document.createElement("button");
+    autoBtn.type = "button";
+    autoBtn.className = "cat-chip";
+    autoBtn.textContent = "자동 분류";
+    autoBtn.setAttribute("aria-pressed", String(addCatChoice === "auto"));
+    autoBtn.addEventListener("click", () => {
+      addCatChoice = "auto";
+      renderAddChips();
+      updateAutoHint();
+    });
+    addCatChips.appendChild(autoBtn);
+
+    cats.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-chip";
+      btn.textContent = c.name;
+      btn.setAttribute("aria-pressed", String(addCatChoice === c.id));
+      btn.addEventListener("click", () => {
+        addCatChoice = c.id;
+        renderAddChips();
+        updateAutoHint();
+      });
+      addCatChips.appendChild(btn);
+    });
+  }
+
+  function renderFilterBar() {
+    filterBar.innerHTML = "";
+    if (activeFilter !== "all" && !cats.some(c => c.id === activeFilter)) {
+      activeFilter = "all";
+    }
+
+    const allPill = document.createElement("button");
+    allPill.type = "button";
+    allPill.className = "filter-pill";
+    allPill.setAttribute("aria-pressed", String(activeFilter === "all"));
+    allPill.innerHTML = `<span>전체</span><span class="count">${items.length}</span>`;
+    allPill.addEventListener("click", () => {
+      activeFilter = "all";
+      sessionStorage.setItem("orderbook_filter", activeFilter);
+      renderFilterBar();
+      renderSections();
+    });
+    filterBar.appendChild(allPill);
+
+    cats.forEach((c, idx) => {
+      const count = items.filter(i => i.catId === c.id).length;
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "filter-pill";
+      pill.setAttribute("aria-pressed", String(activeFilter === c.id));
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = getCatColor(c.id, idx);
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = c.name;
+      const countSpan = document.createElement("span");
+      countSpan.className = "count";
+      countSpan.textContent = String(count);
+      pill.append(dot, nameSpan, countSpan);
+      pill.addEventListener("click", () => {
+        activeFilter = c.id;
+        sessionStorage.setItem("orderbook_filter", activeFilter);
+        renderFilterBar();
+        renderSections();
+      });
+      filterBar.appendChild(pill);
+    });
+    if (heroStats) {
+      heroStats.textContent = `총 ${items.length}개 · ${cats.length}분류`;
+    }
+  }
+
+  function updateBottomBar() {
+    const picked = items.find(i => i.id === selectedId);
+    if (!picked) {
+      pickedPreview.textContent = "위 카드를 눌러 고르면 바로 복사할 수 있어요";
+      sendBtn.classList.add("is-empty");
+      return;
+    }
+    pickedPreview.innerHTML = "";
+    const tag = document.createElement("strong");
+    tag.textContent = "선택됨 · ";
+    const txt = document.createElement("span");
+    txt.textContent = picked.text.replace(/\n/g, " ");
+    pickedPreview.append(tag, txt);
+    sendBtn.classList.remove("is-empty");
+  }
+
+  function selectItem(item) {
+    if (selectedId === item.id) {
+      selectedId = "";
+      safeRemove("selected_order_id");
+      safeRemove("selected_order_text");
+      safeRemove("selected_order_cat");
+      safeRemove("selected_order_ts");
+    } else {
+      selectedId = item.id;
+      safeSet("selected_order_id", item.id);
+      safeSet("selected_order_text", item.text);
+      safeSet("selected_order_cat", getCatName(item.catId));
+      safeSet("selected_order_ts", new Date().toISOString());
+    }
+    renderSections();
+    updateBottomBar();
+  }
+
+  function deleteItem(item) {
+    const snapshot = { ...item };
+    const wasSelected = selectedId === item.id;
+
+    safeSet("item_" + item.id, JSON.stringify({ id: item.id, deleted: true }));
+    items = items.filter(i => i.id !== item.id);
+    if (wasSelected) {
+      selectedId = "";
+      safeRemove("selected_order_id");
+      safeRemove("selected_order_text");
+      safeRemove("selected_order_cat");
+      safeRemove("selected_order_ts");
+    }
+    renderFilterBar();
+    renderSections();
+    updateBottomBar();
+
+    showToast("카드를 삭제했어요", () => {
+      safeSet("item_" + snapshot.id, JSON.stringify(snapshot));
+      items.unshift(snapshot);
+      if (wasSelected) {
+        selectedId = snapshot.id;
+        safeSet("selected_order_id", snapshot.id);
+        safeSet("selected_order_text", snapshot.text);
+        safeSet("selected_order_cat", getCatName(snapshot.catId));
+        safeSet("selected_order_ts", new Date().toISOString());
+      }
+      renderFilterBar();
+      renderSections();
+      updateBottomBar();
+    });
+  }
+
+  function renderSections() {
+    sectionsEl.innerHTML = "";
+    const targetCats = activeFilter === "all" ? cats : cats.filter(c => c.id === activeFilter);
+
+    targetCats.forEach(cat => {
+      const catItems = items.filter(i => i.catId === cat.id);
+      const sec = document.createElement("section");
+      sec.className = "cat-section";
+
+      const head = document.createElement("div");
+      head.className = "cat-head";
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "cat-title-wrap";
+      const dot = document.createElement("span");
+      dot.className = "cat-dot";
+      dot.style.background = getCatColor(cat.id, cats.indexOf(cat));
+      const h2 = document.createElement("h2");
+      h2.className = "cat-title";
+      h2.textContent = cat.name;
+      titleWrap.append(dot, h2);
+      const cnt = document.createElement("span");
+      cnt.className = "cat-count";
+      cnt.textContent = `${catItems.length}개`;
+      head.append(titleWrap, cnt);
+      sec.appendChild(head);
+
+      if (catItems.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "아직 저장된 주문서가 없어요. 위 입력창에 한 줄 적어 추가해 보세요.";
+        sec.appendChild(empty);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "card-grid";
+        catItems.forEach(item => {
+          const card = document.createElement("div");
+          const isSel = item.id === selectedId;
+          card.className = "order-card" + (isSel ? " selected" : "");
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-pressed", String(isSel));
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const p = document.createElement("p");
+          p.className = "card-text";
+          p.textContent = item.text;
+
+          const badge = document.createElement("div");
+          badge.className = "selected-badge";
+          badge.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>골랐어요</span>`;
+
+          body.append(p, badge);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.setAttribute("aria-label", "이 카드 삭제");
+          del.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>`;
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteItem(item);
+          });
+
+          card.addEventListener("click", () => selectItem(item));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectItem(item);
+            }
+          });
+
+          card.append(body, del);
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+      }
+      sectionsEl.appendChild(sec);
+    });
+  }
+
+  // Add new order item
+  function addOrder() {
+    const cleaned = cleanOrderText(newOrderInput.value);
+    if (!cleaned) {
+      newOrderInput.focus();
+      showToast("먼저 주문서 문구를 적어 주세요", null);
+      return;
+    }
+    const targetCatId = addCatChoice === "auto" ? autoClassify(cleaned, cats) : addCatChoice;
+    const id = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    const newItem = {
+      id,
+      catId: targetCatId,
+      text: cleaned,
+      createdAt: Date.now()
+    };
+
+    safeSet("item_" + id, JSON.stringify(newItem));
+    items.unshift(newItem);
+    newOrderInput.value = "";
+    saveOrderBtn.disabled = true;
+
+    // Auto-select newly added item so it's immediately ready to run
+    selectedId = newItem.id;
+    safeSet("selected_order_id", newItem.id);
+    safeSet("selected_order_text", newItem.text);
+    safeSet("selected_order_cat", getCatName(newItem.catId));
+    safeSet("selected_order_ts", new Date().toISOString());
+
+    if (activeFilter !== "all" && activeFilter !== targetCatId) {
+      activeFilter = targetCatId;
+      sessionStorage.setItem("orderbook_filter", activeFilter);
+    }
+
+    renderFilterBar();
+    renderSections();
+    updateBottomBar();
+    updateAutoHint();
+    showToast(`'${getCatName(targetCatId)}'에 저장했어요`, null);
+  }
+
+  newOrderInput.addEventListener("input", () => {
+    saveOrderBtn.disabled = !cleanOrderText(newOrderInput.value);
+    updateAutoHint();
+  });
+  newOrderInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      addOrder();
+    }
+  });
+  saveOrderBtn.addEventListener("click", addOrder);
+  saveOrderBtn.disabled = true;
+
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.left = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text)
+        .then(() => true)
+        .catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  // Copy the selected card text so it can be pasted into the Pickle chat
+  sendBtn.addEventListener("click", () => {
+    const picked = items.find(i => i.id === selectedId);
+    if (!picked) {
+      sendBtn.classList.remove("nudge");
+      void sendBtn.offsetWidth;
+      sendBtn.classList.add("nudge");
+      showToast("먼저 위에서 실행할 카드를 눌러 골라 주세요", null);
+      return;
+    }
+    copyText(picked.text).then((ok) => {
+      if (ok) {
+        showToast("복사했어요! 피클 채팅창에 붙여넣어 실행하세요", null);
+      } else {
+        showToast("복사가 안 됐어요. 카드를 길게 눌러 직접 복사해 주세요", null);
+      }
+    });
+  });
+
+  // Category Manager
+  function saveCatOrder() {
+    safeSet("cat_order", JSON.stringify(cats.map(c => c.id)));
+  }
+
+  function renderManageList() {
+    catList.innerHTML = "";
+    cats.forEach((cat, idx) => {
+      const row = document.createElement("div");
+      row.className = "cat-row";
+
+      const name = document.createElement("div");
+      name.className = "cat-row-name";
+      name.textContent = cat.name;
+
+      const actions = document.createElement("div");
+      actions.className = "cat-row-actions";
+
+      const up = document.createElement("button");
+      up.type = "button";
+      up.className = "icon-btn";
+      up.setAttribute("aria-label", `${cat.name} 위로 이동`);
+      up.disabled = idx === 0;
+      up.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-up"></use></svg>`;
+      up.addEventListener("click", () => {
+        if (idx === 0) return;
+        const tmp = cats[idx - 1];
+        cats[idx - 1] = cats[idx];
+        cats[idx] = tmp;
+        saveCatOrder();
+        renderAll();
+      });
+
+      const down = document.createElement("button");
+      down.type = "button";
+      down.className = "icon-btn";
+      down.setAttribute("aria-label", `${cat.name} 아래로 이동`);
+      down.disabled = idx === cats.length - 1;
+      down.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>`;
+      down.addEventListener("click", () => {
+        if (idx >= cats.length - 1) return;
+        const tmp = cats[idx + 1];
+        cats[idx + 1] = cats[idx];
+        cats[idx] = tmp;
+        saveCatOrder();
+        renderAll();
+      });
+
+      actions.append(up, down);
+
+      if (!cat.builtin && cats.length > 1) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "icon-btn danger";
+        rm.setAttribute("aria-label", `${cat.name} 삭제`);
+        rm.innerHTML = `<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>`;
+        rm.addEventListener("click", () => {
+          const fallback = cats.find(c => c.id !== cat.id);
+          if (!fallback) return;
+          items.forEach(it => {
+            if (it.catId === cat.id) {
+              it.catId = fallback.id;
+              safeSet("item_" + it.id, JSON.stringify(it));
+            }
+          });
+          safeSet("cat_" + cat.id, JSON.stringify({ id: cat.id, deleted: true }));
+          cats = cats.filter(c => c.id !== cat.id);
+          if (addCatChoice === cat.id) addCatChoice = "auto";
+          if (activeFilter === cat.id) activeFilter = "all";
+          saveCatOrder();
+          renderAll();
+          showToast(`분류를 지우고 카드는 '${fallback.name}'으로 옮겼어요`, null);
+        });
+        actions.appendChild(rm);
+      }
+
+      row.append(name, actions);
+      catList.appendChild(row);
+    });
+  }
+
+  function addCategory() {
+    const name = newCatInput.value.trim();
+    if (!name) {
+      newCatInput.focus();
+      return;
+    }
+    if (cats.some(c => c.name === name)) {
+      showToast("같은 이름의 분류가 이미 있어요", null);
+      return;
+    }
+    const id = "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+    const newCat = { id, name, builtin: false };
+    safeSet("cat_" + id, JSON.stringify(newCat));
+    cats.push(newCat);
+    saveCatOrder();
+    newCatInput.value = "";
+    renderAll();
+    showToast(`'${name}' 분류를 추가했어요`, null);
+  }
+
+  addCatBtn.addEventListener("click", addCategory);
+  newCatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      addCategory();
+    }
+  });
+
+  openManageBtn.addEventListener("click", () => {
+    renderManageList();
+    manageSheet.classList.add("open");
+  });
+  closeManageBtn.addEventListener("click", () => {
+    manageSheet.classList.remove("open");
+  });
+  manageSheet.addEventListener("click", (e) => {
+    if (e.target === manageSheet) manageSheet.classList.remove("open");
+  });
+
+  function renderAll() {
+    renderAddChips();
+    renderFilterBar();
+    renderSections();
+    renderManageList();
+    updateBottomBar();
+    updateAutoHint();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
